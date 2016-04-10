@@ -7,7 +7,7 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 2. Neste wiki - Dirigida aos participantes de seu desenvolvimento, gestores interessados na viabilização de novas implementações do serviço ou simplesmente interessados em conhecer as soluções técnicas adotadas.
 
 
-# Índice deste wiki
+# Índice de documentos deste wiki
 
 1. Home - Índice da documentação
 2. Base - Definição da base de dados
