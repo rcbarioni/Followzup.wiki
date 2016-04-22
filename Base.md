@@ -4,8 +4,8 @@ Esse documento descreve o arquivo **tbfollowzup.sql** contido no repositório do
 
 A seguir, a descrição de cada uma das tabelas utilizadas no serviço, e quando necessário, os detalhes de seu conteúdo.
 
-**CONTROL**:
-Contém apenas 1 registro, que é criado na carga inicial do sistema (dbload.php).
+<br>**CONTROL**:
+<br>Contém apenas 1 registro, que é criado na carga inicial do sistema (dbload.php).
 O conteúdo do registro inclui os flags que indicam a disponibilidade dos scripts do webservice: chnstatus e intstatus, respsctivamente, o webservice "wschannel.php" e "wsdevice.php".
 
 Os demais atributos (seqzup e zeqzop) estão sendo usados na implementação do projeto (www.followzup.com).
