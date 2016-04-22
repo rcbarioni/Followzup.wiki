@@ -10,16 +10,16 @@ O conteúdo do registro inclui os flags que indicam a disponibilidade dos script
 
 Os demais atributos (seqzup e zeqzop) estão sendo usados na implementação do projeto (www.followzup.com).
 
-**LOG**:
-Contém os registros das interações realizadas por seus usuários, seja no acesso ao site ou nas requisições ao webservice. Os registros podem ser melhor visualizados com o módulo "admin.php", pois este acrescenta a descrição do atributo "operation".
+<br>**LOG**:
+<br>Contém os registros das interações realizadas por seus usuários, seja no acesso ao site ou nas requisições ao webservice. Os registros podem ser melhor visualizados com o módulo "admin.php", pois este acrescenta a descrição do atributo "operation".
 
 Essa tabela pode ser usada na verificação e no rastreamento de acessos, para identificação de bugs e auditoria do sistema.
 
-**AGENTS**:
-Contém a lista de agentes (navegadores) utilizados no acesso aos serviços.
+<br>**AGENTS**:
+<br>Contém a lista de agentes (navegadores) utilizados no acesso aos serviços.
 
-**USERS**:
-Contém a lista de usuários do sistema (registrados e anônimos). Os usuários registrados são aqueles que fazem seu cadastro do site para criação de canais e registro de dispositivos. Os usuários anônimos são criados apenas para registro de dispositivos.
+<br>**USERS**:
+<br>Contém a lista de usuários do sistema (registrados e anônimos). Os usuários registrados são aqueles que fazem seu cadastro do site para criação de canais e registro de dispositivos. Os usuários anônimos são criados apenas para registro de dispositivos.
 
 A chave primária da tabela é o IDUSER, mas também inclui o índice "unique" para o atributo "email", evitando assim o cadastramento de mais de um usuário com o mesmo e-mail.
 
@@ -32,8 +32,8 @@ MD5 da senha (32 bytes), concatenado com o MD5 do string reverso da senha (32 by
 
 O atributo "maxchannels" (default = 10), permite limitar o usuário ao cadastramento de até 10 canais. Essa limitação tem por objetivo evitar que os usuários mantenham "reservas" de nomes de canais sem uso. Esse atributo pode ser alterado pelo gestor da base para permitir a determinados usuários o cadastramento de canais acima do limite estipulado.
 
-**CHANNELS**:
-Contém...
+<br>**CHANNELS**:
+<br>Contém...
 
 # ========================================================================================
 
