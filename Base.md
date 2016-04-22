@@ -2,7 +2,7 @@
 
 Esse documento descreve o arquivo **tbfollowzup.sql** contido no repositório do projeto. O arquivo contém as diretivas para criação das tabelas que dão suporte ao serviço. A aplicação utiliza o SGDB MySql.
 
-A seguir, a descrição de cada uma das tabelas utilizadas no serviço, e quando necessário, os detalhes de alguns de seus atributos.
+A seguir, a descrição de cada uma das tabelas utilizadas no serviço, com destaque para alguns de seus respectivos atributos.
 
 <br>**CONTROL**:
 <br>Contém apenas 1 registro, que é criado na carga inicial do sistema (dbload.php).
