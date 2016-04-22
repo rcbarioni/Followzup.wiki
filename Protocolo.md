@@ -32,9 +32,9 @@ Onde:
 
 * **FRAME-DE-RETORNO**: String **criptografado** com a mesma chave AES utilizada no envio da solicitação (temporária), contendo o XML de resposta, cujo conteúdo depende do que foi solicitado. Além de criptografado, o string é codificado em BASE64.
 
-* **MD5-FRAME-DE-RETORNO**: String **não criptografado** (32 bytes), contendo o hash MD5 do FRAME-DE-RETORNO. A tag "retmd5" que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
+* **MD5-FRAME-DE-RETORNO**: String **não criptografado** (32 bytes), contendo o hash MD5 do FRAME-DE-RETORNO. A tag "<retmd5>" que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
 
-* **ICONES**: String **não criptografado**, contendo imagens de ícones de canais (JPG) codificados em BASE64, e separados pelo caracter ";" (Exemplo: "icon1;icon2;..."). A tag "reticons" que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
+* **ICONES**: String **não criptografado**, contendo imagens de ícones de canais (JPG) codificados em BASE64, e separados pelo caracter ";" (Exemplo: "icon1;icon2;..."). A tag "<reticons>" que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
 
 
 Vamos agora verificar o conteÃºdo dos frames de solicitaÃ§Ãµes dos canais de aplicaÃ§Ãµes e interfaces de dispositivos. A partir desse momento, nÃ£o falamos mais em criptografia, pois a criptografia do frame de solicitaÃ§Ã£o ocorre no nÃ­vel de comunicaÃ§Ã£o com o webservice.
