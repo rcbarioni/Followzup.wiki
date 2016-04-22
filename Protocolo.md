@@ -30,7 +30,7 @@ Onde:
 
 * **CODIGO-DE-RETORNO**: String **não criptografado**, contendo o valor "0" (zero) para as solicitações executadas com sucesso, ou o código de erro correspondente, com 4 dígitos numéricos.
 
-* **FRAME-DE-RETORNO**: String **criptografado** com a chave AES (temporária), contendo o XML de resposta, cujo conteúdo depende do que foi solicitado. Além de criptografado, o string é codificado em BASE64.
+* **FRAME-DE-RETORNO**: String **criptografado** com a mesma chave AES utilizada no envio da solicitação (temporária), contendo o XML de resposta, cujo conteúdo depende do que foi solicitado. Além de criptografado, o string é codificado em BASE64.
 
 * **MD5-FRAME-DE-RETORNO**: String **não criptografado** (32 bytes), contendo o hash MD5 do FRAME-DE-RETORNO. A tag "retmd5" que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
 
