@@ -2,7 +2,7 @@
 
 Esse documento descreve o arquivo **tbfollowzup.sql** contido no repositório do projeto. O arquivo contém as diretivas para criação das tabelas que dão suporte ao serviço. A aplicação utiliza o SGDB MySql.
 
-A seguir, a descrição de cada uma das tabelas utilizadas no serviço, e quando necessário, os detalhes de seu conteúdo.
+A seguir, a descrição de cada uma das tabelas utilizadas no serviço, e quando necessário, os detalhes de alguns de seus atributos.
 
 <br>**CONTROL**:
 <br>Contém apenas 1 registro, que é criado na carga inicial do sistema (dbload.php).
@@ -33,43 +33,15 @@ MD5 da senha (32 bytes), concatenado com o MD5 do string reverso da senha (32 by
 O atributo "maxchannels" (default = 10), permite limitar o usuário ao cadastramento de até 10 canais. Essa limitação tem por objetivo evitar que os usuários mantenham "reservas" de nomes de canais sem uso. Esse atributo pode ser alterado pelo gestor da base para permitir a determinados usuários o cadastramento de canais acima do limite estipulado.
 
 <br>**CHANNELS**:
-<br>Contém...
+<br>Contém a lista de canais de informações associados a seus respectivos gestores. Os atributos incluem basicamente a "tag" do canal, texto de apresentação, mensagem de boas vindas, ícone, indicador de canal "privado", entre outros.
 
-# ========================================================================================
+O atributo "datetransf" é usado para registrar a data e hora de solicitação de transferência de titularidade do canal (troca de gestor), sendo enviado por e-mail (criptografado) como parte da URL utilizada pelo usuário para confirmar a troca de titularidade. Esse atributo trabalha junto com o atributo "newiduser" na montagem da URL.
 
-    DROP TABLE IF EXISTS channels;
+O atributo "idkey" faz referência à tabela "PKEYS", onde estão armazenadas as chaves assimétricas de cana canal.
 
-    CREATE TABLE channels (
+O atributo "channelseq" armazena o contador de solicitações do canal, e é verificado a casa requisição enviada ao webservide (wschannel.php), para evitar o reenvio de solicitações.
 
-        idchannel       char(12)      collate utf8_general_ci not null default '',
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        tag             varchar(77)   collate utf8_general_ci not null default '',
-        briefing        varchar(1024) collate utf8_general_ci not null default '',
-        welcome         varchar(1024) collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-        datetransf      timestamp     not null default 0,
-        newiduser       char(12)      collate utf8_general_ci not null default '',
-        channelseq      int           unsigned not null default 0,
-        channeltype     char(1)       collate utf8_general_ci not null default '',
-        privcode        char(8)       collate utf8_general_ci not null default '',
-        idkey           char(12)      collate utf8_general_ci not null default '',
-        md5icon         char(32)      collate utf8_general_ci not null default '',
-        welcomeurl      varchar(200)  collate utf8_general_ci not null default '',
-        responseurl     varchar(200)  collate utf8_general_ci not null default '',
-        channelicon     text          collate utf8_general_ci,
-        regstatus       char(1)       collate utf8_general_ci not null default '',
 
-        /* channeltype: (r)private, (u)public  
-           regstatus:   (a)active,  (s)suspended, (d)deleted */
-
-        PRIMARY KEY (idchannel) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-    /* pesquisa Tag para verificar duplicidade */
-    ALTER TABLE channels ADD UNIQUE INDEX (tag);
-
-    /* obter lista de canais do desenvolvedor */
-    ALTER TABLE channels ADD UNIQUE INDEX (iduser, idchannel);
 
 # ========================================================================================
 
