@@ -1,3 +1,12 @@
+As solicitações dos canais aplicações e dos dispositivos são submetidas ao webservice. Existem dois scripts que implementam esse webservice: "wschannel.php" e "wsdevice.php", os quais atendem respectivamente os canais de informações (aplicações) e os dispositivos móveis (APPs).
+
+Para auxiliar o envio de solicitações, o Followzup dispõe de APIs. No lado dos canais de aplicações, a API está disponível em PHP e Java, e consistem basicamente em montar e criptografar o XML de comunicação com o webservice, bem como decriptar a resposta do webservice, proceder tratamento para erros de sequenciamento e retornar o resultado da solicitação para a aplicação. No lado dos dispositivos móveis, a API disponível em Java/Android também implementa o processo de persistência dos dados no dispositivo.
+
+
+
+
+
+
 Vamos agora verificar o conteÃºdo dos frames de solicitaÃ§Ãµes dos canais de aplicaÃ§Ãµes e interfaces de dispositivos. A partir desse momento, nÃ£o falamos mais em criptografia, pois a criptografia do frame de solicitaÃ§Ã£o ocorre no nÃ­vel de comunicaÃ§Ã£o com o webservice.
 
 <p>O frame de solicitaÃ§Ã£o de um <u>canal de aplicaÃ§Ã£o</u> possui 3 argumentos separados pelo carÃ¡cter â€œ;â€ (ponto e vÃ­rgula), sendo que a omissÃ£o de alguns dos argumentos depende do tipo de comando. O formato bÃ¡sico do frame de solicitaÃ§Ã£o de um canal Ã© o seguinte:
