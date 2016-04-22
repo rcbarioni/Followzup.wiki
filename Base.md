@@ -69,79 +69,23 @@ O atributo "subscode" (Código da Assinatura) é definido com um número aleató
 
 O atributo "datetry" (próxima tentativa), é atualizada para a hora atual + 2 segundos, quando o usuário informa o Código da Assinatura errada, forçando a próxima tentativa após 2 segundos. Esse atributo tem o objetivo de evitar o uso de "bots" nas tentativas de verificação não autorizada do Código da Assinatura.
 
+<br>**MESSAGES**:
+<br>Contém a lista de mensagens encaminhadas pelos canais de informações. Cada registro corresponde à mensagem de um canal a um destinatário, portanto, se um canal com 20 assinantes envia uma mensagem de broadcast (para todos os assinantes), o webservice inclui 20 registros nessa tabela.
 
-    DROP TABLE IF EXISTS subscriptions;
+O atributo "mediamd5" faz referência à tabela "MEDIAS", que contém os conteúdos das mensagens propriamente ditos.
 
-    CREATE TABLE subscriptions (
+O atributo "hours" armazena o tempo de vida da mensagem, em horas.
 
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        idchannel       char(12)      collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-        datetry         timestamp     not null default 0,
-        subscode        int           unsigned not null default 0,
-        regstatus       char(1)       collate utf8_general_ci not null default '',
+<br>**MEDIAS**:
+<br>Contém os conteúdos das mensagens e respectivas URLs associadas às mensagens.
 
-        /* regstatus:   (a)active, (d)deleted */
+O atributo "mediatext" armazena o "texto" da mensagem codificada em BASE64 e o atributo "mediaurl" armazena a "URL" associada à mensagem, também codificado em BASE64.
 
-        PRIMARY KEY (iduser, idchannel) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+<br>**CONTACTS**:
+<br>Contém a lista de mensagens de contato encaminhados pelos visitantes do site, a partir do preenchimento da página "Contato".
 
-    /* obter lista de assinantes do canal */
-    ALTER TABLE subscriptions ADD UNIQUE INDEX (idchannel, iduser);
-
-# ========================================================================================
-
-    DROP TABLE IF EXISTS messages;
-
-    CREATE TABLE messages (
-
-        idmessage       bigint        unsigned not null auto_increment,
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        idchannel       char(12)      collate utf8_general_ci not null default '',
-        mediamd5        char(32)      collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-        dateterm        timestamp     not null default 0,
-        hours           smallint      unsigned not null default 0,
-        regstatus       char(1)       collate utf8_general_ci not null default '',
-
-        /* regstatus:   (p)pending, (s)sent, (c)canceled-by-channel, (d)deleted-by-user */
-
-    PRIMARY KEY (idmessage) )
-    ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-    /* obter mensagens pendentes de envio */
-    ALTER TABLE messages ADD INDEX (iduser, idchannel);
-
-# ========================================================================================
-
-    DROP TABLE IF EXISTS medias;
-
-    CREATE TABLE medias (
-
-        idchannel       char(12)      collate utf8_general_ci not null default '',
-        mediamd5        char(32)      collate utf8_general_ci not null default '',
-        mediatext       text          collate utf8_general_ci,
-        mediaurl        varchar(200)  collate utf8_general_ci not null default '',
-
-        PRIMARY KEY (idchannel, mediamd5) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-# ========================================================================================
-
-    DROP TABLE IF EXISTS contacts;
-
-    CREATE TABLE contacts (
-
-        idcontact       int           unsigned not null auto_increment,
-        dateincl        timestamp     not null default 0,
-        email           varchar(256)  collate utf8_general_ci not null default '',
-        name            varchar(80)   collate utf8_general_ci not null default '',
-        message         varchar(2048) collate utf8_general_ci not null default '',
-
-        PRIMARY KEY (idcontact) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-# ========================================================================================
+<br>**RESPONSES**:
+<br>
 
     DROP TABLE IF EXISTS responses;
 
