@@ -32,6 +32,8 @@ MD5 da senha (32 bytes), concatenado com o MD5 do string reverso da senha (32 by
 
 O atributo "maxchannels" (default = 10), permite limitar o usuário ao cadastramento de até 10 canais. Essa limitação tem por objetivo evitar que os usuários mantenham "reservas" de nomes de canais sem uso. Esse atributo pode ser alterado pelo gestor da base para permitir a determinados usuários o cadastramento de canais acima do limite estipulado.
 
+Na carga inicial do sistema (script dbload.php), é criado o usuário "admin" (admin@followzup.com) com senha "123456". Esse usuário é utilizado para gestão dos canais institucionais e acesso ao módulo "admin.php".
+
 <br>**CHANNELS**:
 <br>Contém a lista de canais de informações associados a seus respectivos gestores. Os atributos incluem basicamente a "tag" do canal, texto de apresentação, mensagem de boas vindas, ícone, indicador de canal "privado", entre outros.
 
@@ -53,62 +55,16 @@ O atributo "lastact" armazena a data e hora da última solicitação enviada pel
 
 Os atributos com prefixo "pk*" armazenam a chave assimétrica do dispositivo.
 
-    DROP TABLE IF EXISTS devices;
+<br>**INTERFACES**:
+<br>Contém a lista de interfaces, representando cada um dos "APPs" disponíveis para registro de dispositivos. Na carga inicial do sistema, apenas 1 (uma) interface é criada (APP Android).
 
-    CREATE TABLE devices (
+O atributo "stamp" representa o "carimbo de segurança" da interface (128 bytes), definido com valor aleatório na criação da interface e inserido nas solicitações (criptografadas), enviadas ao webservice (wsdevice.php).
 
-        iddevice        char(12)      collate utf8_general_ci not null default '',
-        idinterface     char(12)      collate utf8_general_ci not null default '',
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        devicetag       varchar(46)   collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-        lastact         timestamp     not null default 0,
-        deviceseq       int           unsigned not null default 0,
-        regstatus       char(1)       collate utf8_general_ci not null default '',
+Apenas o usuário "admin" pode cadastrar novas interfaces (menu "interfaces"). Uma vez incluída a nova interface, o atributo "stamp" pode ser enviado para o desenvolvedor da nova interface.
 
-        pkpub           varchar(1024) collate utf8_general_ci not null default '',
-        pkpri           varchar(3072) collate utf8_general_ci not null default '',
-        pkmod           varchar(512)  collate utf8_general_ci not null default '',
-        pkpux           varchar(512)  collate utf8_general_ci not null default '',
-        pkprx           varchar(512)  collate utf8_general_ci not null default '',
-        pkpr1           varchar(512)  collate utf8_general_ci not null default '',
-        pkpr2           varchar(512)  collate utf8_general_ci not null default '',
-        pkdmp           varchar(512)  collate utf8_general_ci not null default '',
-        pkdmq           varchar(512)  collate utf8_general_ci not null default '',
-        pkiqm           varchar(512)  collate utf8_general_ci not null default '',
+<br>**SUBSCRIPTIONS**:
+<br>Contém
 
-        /* regstatus:   (a)active, (d)deleted */
-
-        PRIMARY KEY (iddevice) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-    /* obter lista de dispositivos do usuário */
-    ALTER TABLE devices ADD UNIQUE INDEX (iduser, iddevice);
-
-    /* obter próxima Tag disponivel para registro de dispositivo do usuário */
-    ALTER TABLE devices ADD UNIQUE INDEX (iduser, devicetag);
-
-    /* obter mensagens pendentes de envio */
-    ALTER TABLE devices ADD INDEX (idinterface, iduser);
-
-# ========================================================================================
-
-    DROP TABLE IF EXISTS interfaces;
-
-    CREATE TABLE interfaces (
-
-        idinterface     char(12)      collate utf8_general_ci not null default '',
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        stamp           char(128)     collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-        regstatus       char(1)       collate utf8_general_ci not null default '',
-
-        /* regstatus:   (a)active, (t)testing, (d)deleted */
-
-        PRIMARY KEY (idinterface) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-# ========================================================================================
 
     DROP TABLE IF EXISTS subscriptions;
 
