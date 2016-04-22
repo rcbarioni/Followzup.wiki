@@ -4,7 +4,7 @@ Para auxiliar o envio das solicitações, o Followzup dispõe de APIs. No lado d
 
 ### Comunicação com o webservice
 
-Independente da origem da solicitação, a comunicação com o webservice, intermediado pelas APIs, é realizado por meio de **POST**. No caso das solicitações de canais de informações, a URL de chamada do POST é "http://www.followzup.com/wschannel", e no caso das solicitações de dispositivos móveis, a URL é "http://www.followzup.com/wsdevice".
+Independente da origem da solicitação, a comunicação com o webservice, intermediado pelas APIs, é realizado por meio de **POST**. No caso das solicitações de canais de informações, a URL de chamada do POST é "http://www.followzup.com/wschannel", e no caso das solicitações de dispositivos móveis, a URL de chamada do POST é "http://www.followzup.com/wsdevice".
 
 Identificada a URL de destino, podemos então relacionar as variáveis POST que serão recepcionadas pelo webservice, são elas:
 
