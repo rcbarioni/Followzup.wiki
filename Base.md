@@ -25,12 +25,16 @@ A tabela AGENTS contém a lista de agentes (navegadores) utilizados no acesso ao
 
 A tabela USERS contém a lista de usuários do sistema (registrados e anônimos). Os usuários registrados são aqueles que fazem seu cadastro do site para criação de canais e registro de dispositivos. Os usuários anônimos são criados apenas para registro de dispositivos.
 
+A chave primária da tabela é o IDUSER, mas também inclui o índice "unique" para o atributo "email", evitando assim o cadastramento de mais de um usuário com o mesmo e-mail.
+
 O atributo "daterescue" é usado para registrar a data e hora de solicitação de recuperação de senha, sendo enviado por e-mail (criptografado) como parte da URL utilizada pelo usuário para redefinir sua senha.
 
 O atributo "datetry" (próxima tentativa), é atualizada para a hora atual + 5 segundos, quando o usuário informa a senha errada, forçando a próxima tentativa após 5 segundos. Esse atributo tem o objetivo de evitar o uso de "bots" para tentativa de acesso não autorizado.
 
 O atributo "pass" contém o hash (MD5) da senha do usuário armazenada com o seguinte algoritmo:
 MD5 da senha (32 bytes), concatenado com o MD5 do string reverso da senha (32 bytes).
+
+O atributo "maxchannels" (default = 10), permite limitar o usuário ao cadastramento de até 10 canais. Essa limitação tem por objetivo evitar que os usuários mantenham "reservas" de nomes de canais sem uso. Esse atributo pode ser alterado pelo gestor da base para permitir a determinados usuários o cadastramento de canais acima do limite estipulado.
 
 
     DROP TABLE IF EXISTS users;
