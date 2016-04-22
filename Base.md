@@ -12,7 +12,6 @@ O conteúdo do registro inclui os flags que indicam a disponibilidade dos script
 Os demais atributos (seqzup e zeqzop) estão sendo usados na implementação do projeto (www.followzup.com).
 
 ## Tabela LOG
-
 A tabela LOG contem os registros das interações realizadas por seus usuários, seja no acesso ao site ou nas requisições ao webservice. Os registros podem ser melhor visualizados com o módulo "admin.php", pois este acrescenta a descrição do atributo "operation".
 
 Essa tabela pode ser usada na verificação e no rastreamento de acessos, para identificação de bugs e auditoria do sistema.
@@ -36,28 +35,9 @@ MD5 da senha (32 bytes), concatenado com o MD5 do string reverso da senha (32 by
 
 O atributo "maxchannels" (default = 10), permite limitar o usuário ao cadastramento de até 10 canais. Essa limitação tem por objetivo evitar que os usuários mantenham "reservas" de nomes de canais sem uso. Esse atributo pode ser alterado pelo gestor da base para permitir a determinados usuários o cadastramento de canais acima do limite estipulado.
 
+## Tabela CHANNELS
 
-    DROP TABLE IF EXISTS users;
-
-    CREATE TABLE users (
-
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        email           varchar(270)  collate utf8_general_ci not null default '',
-        pass            char(64)      collate utf8_general_ci not null default '',
-        daterescue      timestamp     not null default 0,
-        dateincl        timestamp     not null default 0,
-        datetry         timestamp     not null default 0,
-        name            varchar(80)   collate utf8_general_ci not null default '',
-        maxchannels     smallint      unsigned not null default 10,
-        regstatus       char(1)       collate utf8_general_ci not null default '',
-
-        /* regstatus:   (n)new, (a)active, (d)deleted */
-
-        PRIMARY KEY (iduser) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-    /* pesquisa email para verificar duplicidade */
-    ALTER TABLE users ADD UNIQUE INDEX (email);
+A tebal CHANNELS
 
 # ========================================================================================
 
