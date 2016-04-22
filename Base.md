@@ -85,20 +85,4 @@ O atributo "mediatext" armazena o "texto" da mensagem codificada em BASE64 e o a
 <br>Contém a lista de mensagens de contato encaminhados pelos visitantes do site, a partir do preenchimento da página "Contato".
 
 <br>**RESPONSES**:
-<br>
-
-    DROP TABLE IF EXISTS responses;
-
-    CREATE TABLE responses (
-
-        idresponse      int           unsigned not null auto_increment,
-        idchannel       char(12)      collate utf8_general_ci not null default '',
-        iduser          char(12)      collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-        response        varchar(60)   collate utf8_general_ci not null default '',
-
-        PRIMARY KEY (idresponse) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-    /* obter lista de respostas do canal */
-    ALTER TABLE responses ADD INDEX (idchannel, dateincl);
+<br>Contém a lista de mensagens enviadas pelos dispositivos móveis, com destino às respectivas aplicações de origem. Essa funcionalidade está relacionada ao atributo "responseurl" da tabela "CHANNELS".
