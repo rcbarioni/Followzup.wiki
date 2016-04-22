@@ -2,7 +2,19 @@ As solicitações dos canais de informações e dos dispositivos móveis são su
 
 Para auxiliar o envio das solicitações, o Followzup dispõe de APIs. No lado dos canais de informações, a API está disponível em PHP e Java, e consiste basicamente em montar e criptografar o XML de comunicação com o webservice, bem como decriptar a resposta do webservice, proceder tratamento dos erros de sequenciamento e retornar o resultado para a aplicação. No lado dos dispositivos móveis (APP), além das funcionalidades anteriores, a API (disponível apenas em Java/Android), implementa também o processo de persistência dos dados locais, restando para o desenvolvedor apenas a implementação das "Activities" do APP.
 
-### Formato do XML
+### Comunicação com o webservice
+
+A comunicação com o webservice, intermediado pelas APIs, é realizado por meio de **POST**. No caso das solicitações de canais de informações, a URL de chamada do POST é "http://www.followzup.com/wschannel", e no caso das solicitações de dispositivos móveis, a URL é "http://www.followzup.com/wsdevice".
+
+Identificada a URL de destino, podemos então relacionar as variáveis POST que serão recepcionadas pelo webservice, são elas:
+
+* **id**: Identificação do solicitante (12 bytes), podendo ser a identificação do canal (IDCHANNEL), a identificação do dispositivo (IDDEVICE) ou a identificação da interface (IDINTERFACE), sendo esse último para os dispositivos que ainda não possuem registro.<br><br>
+
+* **key**: Chave AES (temporária), criptografada com a chave **pública** do respectivo par de chaves assimétricas do canal, do dispositivo ou da interface, sendo esse último no caso de registro inicial do dispositivo.<br><br>
+
+* **frame**: String criptografado com a chave AES (temporária), contendo o comando solicitado, o número de sequência da solicitação e demais parâmetros necessário para sua execução.
+
+
 
 Vamos agora verificar o conteÃºdo dos frames de solicitaÃ§Ãµes dos canais de aplicaÃ§Ãµes e interfaces de dispositivos. A partir desse momento, nÃ£o falamos mais em criptografia, pois a criptografia do frame de solicitaÃ§Ã£o ocorre no nÃ­vel de comunicaÃ§Ã£o com o webservice.
 
