@@ -39,35 +39,19 @@ O atributo "datetransf" é usado para registrar a data e hora de solicitação d
 
 O atributo "idkey" faz referência à tabela "PKEYS", onde estão armazenadas as chaves assimétricas de cana canal.
 
-O atributo "channelseq" armazena o contador de solicitações do canal, e é verificado a casa requisição enviada ao webservide (wschannel.php), para evitar o reenvio de solicitações.
+O atributo "channelseq" armazena o contador de solicitações do canal, e é verificado a cada requisição enviada ao webservide (wschannel.php), para evitar a duplicidade de solicitações.
 
+<br>**PKEYS**:
+<br>Contém as chaves assimétricas dos canais, inclusive as chaves antigas que tenham sido renovadas.
 
+<br>**DEVICES**:
+<br>Contém os registros de dispositivos dos usuários (registrados e anônimos).
 
-# ========================================================================================
+O atributo "deviceseq" armazena o contador de solicitações do dispositivo, e é verificado a cada requisição enviada ao webservide (wsdevice.php), para evitar a duplicidade de solicitações.
 
-    DROP TABLE IF EXISTS pkeys;
+O atributo "lastact" armazena a data e hora da última solicitação enviada pelo dispositivo, permitindo identificar seu período de inatividade.
 
-    CREATE TABLE pkeys (
-
-        idkey           char(12)      collate utf8_general_ci not null default '',
-        idchannel       char(12)      collate utf8_general_ci not null default '',
-        dateincl        timestamp     not null default 0,
-
-        pkpub           varchar(1024) collate utf8_general_ci not null default '',
-        pkpri           varchar(3072) collate utf8_general_ci not null default '',
-        pkmod           varchar(512)  collate utf8_general_ci not null default '',
-        pkpux           varchar(512)  collate utf8_general_ci not null default '',
-        pkprx           varchar(512)  collate utf8_general_ci not null default '',
-        pkpr1           varchar(512)  collate utf8_general_ci not null default '',
-        pkpr2           varchar(512)  collate utf8_general_ci not null default '',
-        pkdmp           varchar(512)  collate utf8_general_ci not null default '',
-        pkdmq           varchar(512)  collate utf8_general_ci not null default '',
-        pkiqm           varchar(512)  collate utf8_general_ci not null default '',
-
-        PRIMARY KEY (idkey) )
-        ENGINE=MyISAM  DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-
-# ========================================================================================
+Os atributos com prefixo "pk*" armazenam a chave assimétrica do dispositivo.
 
     DROP TABLE IF EXISTS devices;
 
