@@ -63,7 +63,11 @@ O atributo "stamp" representa o "carimbo de segurança" da interface (128 bytes)
 Apenas o usuário "admin" pode cadastrar novas interfaces (menu "interfaces"). Uma vez incluída a nova interface, o atributo "stamp" pode ser enviado para o desenvolvedor da nova interface.
 
 <br>**SUBSCRIPTIONS**:
-<br>Contém
+<br>Contém a lista dos canais "assinados" por cada usuário.
+
+O atributo "subscode" (Código da Assinatura) é definido com um número aleatório entre 10000000 e 99999999, quando a assinatura do canal é confirmada pelo usuário. O Código da Assinatura é utilizado pelas aplicações para validar e confirmar a identificação do usuário (comando CHCK). 
+
+O atributo "datetry" (próxima tentativa), é atualizada para a hora atual + 2 segundos, quando o usuário informa o Código da Assinatura errada, forçando a próxima tentativa após 2 segundos. Esse atributo tem o objetivo de evitar o uso de "bots" nas tentativas de verificação não autorizada do Código da Assinatura.
 
 
     DROP TABLE IF EXISTS subscriptions;
