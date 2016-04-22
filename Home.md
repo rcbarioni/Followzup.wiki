@@ -10,5 +10,5 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 # Índice de documentos deste wiki
 
 1. Home - Índice da documentação
-2. Base - Definição da base de dados
+2. Tabelas - Definição da base de dados
 
