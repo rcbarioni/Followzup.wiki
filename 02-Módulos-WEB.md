@@ -29,61 +29,43 @@ Script que controla as variáveis de seções, verificação de usuários ativos
 Script que contém as funções de uso geral do servidor, tais como função para geração de chaves RSA, geração de identificadores (IDs), criptografia, entre outros.
 
 * **admin.php:**
-Script de gerenciamento do site, utilizado pelo usuário "admin".
+Script de gerenciamento do site, exclusivo para o usuário "admin".
 
-* **login.php e logout.php:**
+* **login.php** e **logout.php:**
 Scripts que implementam as telas de login e logout do sistema.
 
-* **head.php e tail.php:**
+* **head.php** e **tail.php:**
 Scripts que contém os cabeçalhos das páginas web (head, body), menus superiores e inferiores.
 
 * **home.php:**
 Script que implementa a página principal do site.
 
-* **signup.php e signup_conf.php:**
+* **signup.php** e **signup_conf.php:**
 Scripts que implementam o registro de novos usuários.
 
-* **rescue.php e rescue_conf.php:**
-Scrips que implementam o serviço de recuperação de senhas.
+* **rescue.php** e **rescue_conf.php:**
+Scrips que implementam a atividade de recuperação de senhas.
 
+* **profile.php:**
+Script que implementa atividade de atualização do perfil (nome, senha)
 
+* **help[...].php:**
+Scripts que implementam as telas de ajuda.
 
+* **contact.php:**
+Script que implementa o formulário de contato.
 
+* **chn[...].php:**
+Scripts que implementam as funções de gerenciamento de canais de informações, tais como: criação, alteração, upload de ícones, download de APIs, enter outros.
 
+* **dev[...].php:**
+Scripts que implementam as funções de gerenciamento de dispositivos móveis, tais como: criação, edição e exclusão.
 
-chndowk.php
-chnedit.php
-chnexcl.php	Added files via upload	27 days ago
-chnnewk.php	Added files via upload	27 days ago
-chns.php	Added files via upload	27 days ago
-chnsend.php	Added files via upload	27 days ago
-chnswap.php	Added files via upload	27 days ago
-chntown.php	Added files via upload	27 days ago
-chntown_conf.php	Added files via upload	27 days ago
-chnupld.php	Added files via upload	27 days ago
+* **int[...].php:**
+Scripts que implementam as funções de gerenciamento de criação e exclusão de interfaces. Essa funcionalidade é de uso privativo do usuário "admin".
 
-contact.php	Added files via upload	27 days ago
-devedit.php	Added files via upload	2 days ago
-devexcl.php	Added files via upload	27 days ago
-devs.php	Added files via upload	27 days ago
-devureg.php	Added files via upload	27 days ago
+* **fzup.java** e **fzup.php:**
+Scripts "modelos" das APIs PHP e JAVA, utilizados no processo de download das APIs.
 
-fzup.java	Added files via upload	27 days ago
-fzup.php	Added files via upload	27 days ago
-help.php	Added files via upload	9 days ago
-help_aa.php	Added files via upload	18 days ago
-help_ap.php	Added files via upload	9 days ago
-help_cs.php	Added files via upload	18 days ago
-help_in.php	Added files via upload	27 days ago
-help_rs.php	Added files via upload	18 days ago
-help_sm.php	Added files via upload	16 days ago
-help_tu.php	Added files via upload	18 days ago
-help_us.php	Added files via upload	18 days ago
-intexcl.php	Added files via upload	2 days ago
-ints.php	Added files via upload	27 days ago
-intstamp.php	Added files via upload	27 days ago
-
-profile.php	Added files via upload	2 days ago
-
-wschannel.php	Added files via upload	18 days ago
-wsdevice.php
+* **wschannel.php** e **wsdevice.php:**
+Scripts que implementam o webservice, para atendimento das solicitações dos canais de aplicações (wschannel.php) e dos dispositivos móveis (wsdevice.php).
