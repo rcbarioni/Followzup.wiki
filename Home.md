@@ -10,6 +10,7 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 # Índice de documentos deste wiki
 
 01. Tabelas do sistema
-02. Protocolo de Comunicação
-03. API-Canal: Detalhe da API (PHP/Java)
+02. Módulos WEB
+03. Protocolo de Comunicação
+04. API para canais de informações
 
