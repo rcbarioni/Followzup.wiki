@@ -1,3 +1,8 @@
+Esse documento descreve o conteúdo dos arquivos contidos na pasta **www** do repositório.
+
+
+
+
 access.php
 admin.php
 chndowk.php
