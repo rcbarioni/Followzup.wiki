@@ -1,14 +1,14 @@
 As solicitações dos canais de informações e dos dispositivos móveis são submetidas ao webservice. Existem dois scripts que implementam esse webservice: "wschannel.php" e "wsdevice.php". Esses scripts atendem, respectivamente, os canais de informações (aplicações) e os dispositivos móveis (APPs).
 
-Para auxiliar o envio das solicitações, o Followzup dispõe de APIs. No lado dos canais de informações, a API está disponível em PHP e Java, e consiste basicamente em montar e criptografar o XML de solicitação, bem como decriptar a resposta do webservice, proceder tratamento dos erros de sequenciamento e retornar o resultado para a aplicação. No lado dos dispositivos móveis (APP), além das funcionalidades anteriores, a API (disponível apenas em Java/Android), implementa também o processo de persistência dos dados locais, restando para o desenvolvedor apenas a implementação das "Activities" do APP.
+Para auxiliar o envio das solicitações, o Followzup dispõe de APIs. No lado dos canais de informações, a API está disponível em PHP e Java, e consiste basicamente em montar e criptografar o XML de solicitação, bem como decriptar a resposta do webservice, proceder tratamento dos erros de sequenciamento e retornar o resultado para a aplicação. No lado dos dispositivos móveis (APP), além das funcionalidades anteriores, a API (disponível apenas em Java/Android), implementa também o processo de persistência dos dados locais.
 
 ### Envio da solicitação ao Webservice
 
-Independente de sua origem, a solicitação intermediada pela API, é realizada por meio de **POST**. No caso das solicitações de canais de informações, a URL de chamada do POST é "http://www.followzup.com/wschannel", e no caso das solicitações de dispositivos móveis, a URL de chamada do POST é "http://www.followzup.com/wsdevice".
+Independente de sua origem, a solicitação intermediada pela API é realizada por meio de **POST**. No caso das solicitações de canais de informações, a URL de destino é "http://www.followzup.com/wschannel", e no caso das solicitações de dispositivos móveis, a URL de destino é "http://www.followzup.com/wsdevice".
 
-Identificada a URL de destino, podemos então relacionar as variáveis POST que serão recepcionadas pelo webservice, são elas:
+No lado do webservice, as variáveis recebidas no POST são:
 
-* **id**: Identificação do solicitante (12 bytes), podendo ser a identificação do canal (IDCHANNEL), a identificação do dispositivo (IDDEVICE) ou a identificação da interface (IDINTERFACE), sendo esse último para os dispositivos que ainda não possuem registro.
+* **id**: Código de identificação do solicitante (12 bytes), podendo ser a identificação do canal (ID-CHANNEL), a identificação do dispositivo (ID-DEVICE) ou a identificação da interface (ID-INTERFACE), sendo esse último para os dispositivos que estão sendo registrados, os quais ainda não possuem um ID-DEVICE.
 
 * **key**: Chave AES (temporária), criptografada com a chave **pública** do respectivo par de chaves assimétricas do canal, do dispositivo ou da interface, sendo esse último no caso de registro inicial do dispositivo. Após criptografado, o string é codificado em BASE64.
 
@@ -28,13 +28,19 @@ Após o processamento da solicitação, o webservice monta e criptografa a respo
 
 Onde:
 
-* **CODIGO-DE-RETORNO**: String **não criptografado**, contendo o valor "0" (zero) para as solicitações executadas com sucesso, ou o código de erro correspondente, com 4 dígitos numéricos.
+* **CODIGO-DE-RETORNO**: String **não criptografado**, contendo o valor "0" (zero) para as solicitações executadas com sucesso, ou o código de erro correspondente, composto por 4 dígitos numéricos.
 
-* **FRAME-DE-RETORNO**: String **criptografado** com a mesma chave AES utilizada no envio da solicitação (temporária), contendo o XML de resposta, cujo conteúdo depende do que foi solicitado. Além de criptografado, o string é codificado em BASE64.
+* **FRAME-DE-RETORNO**: String **criptografado** com a mesma chave AES utilizada no envio da solicitação (chave temporária), contendo o XML de resposta, cujo conteúdo depende do que foi solicitado. Após a criptografia, o string é codificado em BASE64.
 
 * **MD5-FRAME-DE-RETORNO**: String **não criptografado** (32 bytes), contendo o hash MD5 do FRAME-DE-RETORNO. A tag `<retmd5>` que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
 
-* **ICONES**: String **não criptografado**, contendo imagens de ícones de canais (JPG) codificados em BASE64, e separados pelo caracter ";" (Exemplo: "icon1;icon2;..."). A tag `<reticons>` que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
+* **ICONES**: String **não criptografado**, contendo imagens de ícones de canais (JPG) codificados em BASE64, e separados pelo caracter ";" (Exemplo: "icon1;icon2;..."). A tag `<reticons>` só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
+
+
+
+
+
+
 
 
 Vamos agora verificar o conteÃºdo dos frames de solicitaÃ§Ãµes dos canais de aplicaÃ§Ãµes e interfaces de dispositivos. A partir desse momento, nÃ£o falamos mais em criptografia, pois a criptografia do frame de solicitaÃ§Ã£o ocorre no nÃ­vel de comunicaÃ§Ã£o com o webservice.
