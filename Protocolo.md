@@ -2,7 +2,8 @@ As solicitações dos canais de informações e dos dispositivos móveis são su
 
 Para auxiliar o envio das solicitações, o Followzup dispõe de APIs. No lado dos canais de informações, a API está disponível em PHP e Java, e consiste basicamente em montar e criptografar o XML de solicitação, bem como decriptar a resposta do webservice, proceder tratamento dos erros de sequenciamento e retornar o resultado para a aplicação. No lado dos dispositivos móveis (APP), além das funcionalidades anteriores, a API (disponível apenas em Java/Android), implementa também o processo de persistência dos dados locais.
 
-### Envio da solicitação ao Webservice
+<br>
+### Envio de solicitações ao Webservice
 
 Independente de sua origem, a solicitação intermediada pela API é realizada por meio de **POST**. No caso das solicitações de canais de informações, a URL de destino é "http://www.followzup.com/wschannel", e no caso das solicitações de dispositivos móveis, a URL de destino é "http://www.followzup.com/wsdevice".
 
@@ -14,7 +15,8 @@ No lado do webservice, as variáveis recebidas no POST são:
 
 * **frame**: String criptografado com a chave AES (temporária), contendo o XML que inclui o comando solicitado, o número de sequência da solicitação e demais parâmetros necessário para sua execução. Após criptografado, o string é codificado em BASE64.
 
-### Retorno da solicitação do Webservice
+<br>
+### Retorno das solicitações do Webservice
 
 Após o processamento da solicitação, o webservice monta e criptografa a resposta da solicitação em um XML com o seguinte formato:
 
@@ -23,7 +25,7 @@ Após o processamento da solicitação, o webservice monta e criptografa a respo
 `<retcode>CODIGO-DE-RETORNO</retcode>`<br>
 `<retframe>FRAME-DE-RETORNO</retframe>`<br>
 `<retmd5>MD5-FRAME-DE-RETORNO</retmd5>`<br>
-`<reticons>ICONES</reticons>`<br>
+`<reticons>LISTA-DE-ICONES</reticons>`<br>
 `</followzup>`<br>
 
 Onde:
@@ -34,7 +36,7 @@ Onde:
 
 * **MD5-FRAME-DE-RETORNO**: String **não criptografado** (32 bytes), contendo o hash MD5 do FRAME-DE-RETORNO. A tag `<retmd5>` que contém essa string, só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
 
-* **ICONES**: String **não criptografado**, contendo imagens de ícones de canais (JPG) codificados em BASE64, e separados pelo caracter ";" (Exemplo: "icon1;icon2;..."). A tag `<reticons>` só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
+* **LISTA-DE-ICONES**: String **não criptografado**, contendo imagens de ícones de canais (JPG) codificados em BASE64, e separados pelo caracter ";" (Exemplo: "icon1;icon2;..."). A tag `<reticons>` só é inserida no XML de retorno quando a origem da solicitação é um dispositivo móvel.
 
 
 
