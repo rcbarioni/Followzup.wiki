@@ -9,7 +9,6 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 
 # Índice de documentos deste wiki
 
-01. Home - Índice da documentação
-02. Tabelas - Definição da base de dados
-03. Protocolo - Comunicação com o webservice
+01. Tabelas - Definição da base de dados
+02. Protocolo - Comunicação com o webservice
 
