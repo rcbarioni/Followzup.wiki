@@ -14,7 +14,7 @@ A pasta IMG contém os arquivos de imagens utilizadas pela aplicação, tais com
 
 <br>
 ### Subpasta MOD
-A pasta MOD contém os scripts que implementam o servido web do projeto. A seguir, uma breve descrição de cada módulo:
+A pasta MOD contém os scripts que implementam o servidor web do projeto. A seguir, uma breve descrição de cada módulo:
 
 * **access.php:**
 Esse script contém executa o acesso ao banco de dados (login), verifica e carrega os parâmetros contidos na tabela "control". Caso a tabela "control" esteja vazia, o sistema carrega o script "dbload.php", para realizar a carga inicial do bando de dados.
