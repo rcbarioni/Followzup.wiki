@@ -17,7 +17,7 @@ A pasta IMG contém os arquivos de imagens utilizadas pela aplicação, tais com
 A pasta MOD contém os scripts que implementam o servidor web do projeto. A seguir, uma breve descrição de cada módulo:
 
 * **access.php:**
-Esse script contém executa o acesso ao banco de dados (login), verifica e carrega os parâmetros contidos na tabela "control". Caso a tabela "control" esteja vazia, o sistema carrega o script "dbload.php", para realizar a carga inicial do bando de dados.
+Esse script executa o acesso ao banco de dados (login), verifica e carrega os parâmetros contidos na tabela "control". Caso a tabela "control" esteja vazia, o sistema carrega o script "dbload.php", para realizar a carga inicial do banco de dados.
 
 * **dbload.php:**
 Script que faz a inicialização das tabelas do banco de dados, cria as chaves RSA do sistema, usuário "admin", etc. Esse script é executado uma única vez, quando o sistema identifica que não há registros na tabela "control" (veja script "access.php").
@@ -41,10 +41,10 @@ Scripts que contém os cabeçalhos das páginas web (head, body), menus superior
 Script que implementa a página principal do site.
 
 * **signup.php** e **signup_conf.php:**
-Scripts que implementam o registro de novos usuários.
+Scripts que implementam o registro e a confirmação de novos usuários.
 
 * **rescue.php** e **rescue_conf.php:**
-Scrips que implementam a atividade de recuperação de senhas.
+Scrips que implementam as atividade des solicitação e confirmação de recuperação de senhas.
 
 * **profile.php:**
 Script que implementa atividade de atualização do perfil (nome, senha)
@@ -62,10 +62,10 @@ Scripts que implementam as funções de gerenciamento de canais de informações
 Scripts que implementam as funções de gerenciamento de dispositivos móveis, tais como: criação, edição e exclusão.
 
 * **int[...].php:**
-Scripts que implementam as funções de gerenciamento de criação e exclusão de interfaces. Essa funcionalidade é de uso privativo do usuário "admin".
+Scripts que implementam as funções de gestão de interfaces. Essa funcionalidade é de uso privativo do usuário "admin".
 
 * **fzup.java** e **fzup.php:**
 Scripts "modelos" das APIs PHP e JAVA, utilizados no processo de download das APIs.
 
 * **wschannel.php** e **wsdevice.php:**
-Scripts que implementam o webservice, para atendimento das solicitações dos canais de aplicações (wschannel.php) e dos dispositivos móveis (wsdevice.php).
+Scripts que implementam o webservice, para atendimento das solicitações dos canais de informações (wschannel.php) e dos dispositivos móveis (wsdevice.php).
