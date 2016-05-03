@@ -12,6 +12,6 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 01. Introdução
 02. Tabelas do sistema
 03. Módulos WEB
-04. Interface API (PHP/Java) - Webservice
-05. Interface API (Android) - Webservice
-06. Interface APP - API (Android)
+04. Interface API (PHP/Java) e Webservice
+05. Interface API (Android) e Webservice
+06. Interface APP e API (Android)
