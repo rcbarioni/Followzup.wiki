@@ -10,8 +10,8 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 # Índice de documentos deste wiki
 
 [[01. Introdução|https://github.com/rcbarioni/Followzup/wiki/01.-Introdu%C3%A7%C3%A3o]]<br>
-[[02. Interface entre Aplicações e APIs (PHP/Java)|https://github.com/rcbarioni/Followzup/wiki/02.-Interface-entre-Aplica%C3%A7%C3%B5es-e-APIs-(PHP-Java)]]<br>
-[[03. Interface entre APIs (PHP/Java) e Webservice|https://github.com/rcbarioni/Followzup/wiki/03.-Interface-entre-APIs-(PHP-Java)-e-Webservice]]<br>
+[[02. Interface entre Aplicações e APIs (PHP/Java)|https://github.com/rcbarioni/Followzup/wiki/02.-Interface-entre-Aplica%C3%A7%C3%B5es-e-APIs-(PHP,-Java)]]<br>
+[[03. Interface entre APIs (PHP/Java) e Webservice|https://github.com/rcbarioni/Followzup/wiki/03.-Interface-entre-APIs-(PHP,-Java)-e-Webservice]]<br>
 [[04. Interface entre API (Android) e Webservice|https://github.com/rcbarioni/Followzup/wiki/04.-Interface-entre-API-(Android)-e-Webservice]]<br>
 [[05. Interface entre APPs e API (Android)|https://github.com/rcbarioni/Followzup/wiki/05.-Interface-entre-APPs-e-API-(Android)]]<br>
 [[06. Tabelas do sistema|https://github.com/rcbarioni/Followzup/wiki/06.-Tabelas-do-sistema]]<br>
