@@ -9,8 +9,8 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 
 # Índice de documentos deste wiki
 
-01. Introdução
-02. Tabelas do sistema
+[[01. Introdução|ww]]<br>
+[[02. Tabelas do sistema|https://github.com/rcbarioni/Followzup/wiki/02.-Tabelas-do-sistema]]<br>
 [[03. Módulos WEB|https://github.com/rcbarioni/Followzup/wiki/03.-M%C3%B3dulos-WEB]]<br>
 [[04. Interface APIs (PHP/Java) e Webservice|https://github.com/rcbarioni/Followzup/wiki/04.-Interface-APIs-(PHP-Java)-e-Webservice]]<br>
 [[05. Interface API (Android) e Webservice|https://github.com/rcbarioni/Followzup/wiki/05.-Interface-API-(Android)-e-Webservice]]<br>
