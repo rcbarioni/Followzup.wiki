@@ -4,7 +4,7 @@ Esse é o wiki do projeto Followzup e sua documentação está assim distribuíd
 
 1. No próprio website do serviço ([www.followzup.com](http://www.followzup.com)) - Dirigida aos gestores de canais de informações e usuários de dispositivos móveis. Nessa documentação, não são aprofundados os detalhes do projeto, mas apenas exemplos de uso das APIs e os ajustes necessários para viabilizar a comunicação com o webservice.
 
-2. Neste wiki - Dirigida aos participantes de seu desenvolvimento, gestores interessados na viabilização de novas implementações do serviço ou simplesmente interessados em conhecer as soluções técnicas adotadas.
+2. Nesse wiki - Dirigida aos participantes de seu desenvolvimento, gestores interessados na viabilização de novas implementações do serviço ou simplesmente interessados em conhecer as soluções técnicas adotadas.
 
 
 # Índice de documentos deste wiki
